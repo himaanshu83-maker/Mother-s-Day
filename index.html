@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>आमाको मुख हेर्ने दिन 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom, #ff5e78, #ffc3a0, #ffdde1);
+    text-align: center;
+    color: white;
+    overflow-x: hidden;
+    transition: 1s;
+}
+
+/* Cinematic Dim */
+.dim {
+    background: rgba(0,0,0,0.9) !important;
+}
+
+/* Shake Effect */
+.shake {
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0% { transform: translate(2px, 2px); }
+    25% { transform: translate(-2px, -2px); }
+    50% { transform: translate(2px, -2px); }
+    75% { transform: translate(-2px, 2px); }
+    100% { transform: translate(0); }
+}
+
+/* Heading */
+h1 {
+    font-size: 2.8rem;
+}
+
+/* Names Top */
+.names {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-top: 60px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px white; }
+    to { text-shadow: 0 0 25px red, 0 0 40px pink; }
+}
+
+/* Images */
+.img-container img {
+    width: 220px;
+    height: 280px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px white;
+}
+
+/* Message */
+.message {
+    font-size: 1.4rem;
+    margin: 30px;
+    min-height: 250px;
+    line-height: 1.8;
+}
+
+/* Ending */
+.ending {
+    font-size: 2rem;
+    margin-top: 30px;
+}
+
+.name {
+    opacity: 0;
+    display: block;
+    margin-top: 12px;
+    animation: fadeName 2s forwards;
+    text-shadow: 0 0 20px white, 0 0 40px pink;
+}
+
+@keyframes fadeName {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1.1); }
+}
+
+/* Spotlight */
+.spotlight {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 400px;
+    height: 400px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(255,255,255,0.25), transparent 70%);
+    pointer-events: none;
+}
+
+/* Hearts Up */
+@keyframes rise {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-10vh); }
+}
+.heart {
+    position: fixed;
+    font-size: 22px;
+    animation: rise linear infinite;
+}
+
+/* Flowers Down */
+.flower {
+    position: fixed;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+@keyframes fall {
+    0% { transform: translateY(-10vh); }
+    100% { transform: translateY(100vh); }
+}
+
+/* Borders */
+.flower-border {
+    position: fixed;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    font-size: 28px;
+}
+.top-border { top: 0; }
+.bottom-border { bottom: 0; }
+
+/* Fireworks */
+.firework {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+    animation: explode 1s forwards;
+}
+@keyframes explode {
+    to {
+        transform: translate(var(--x), var(--y));
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="flower-border top-border">
+<span>🌸</span><span>🌹</span><span>🌼</span>
+</div>
+
+<h1>🌸 आमाको मुख हेर्ने दिन 🌸</h1>
+
+<div class="names">💖 Mitmummy ❤️ Mummy 💖</div>
+
+<p>वि.सं. २०८३ बैशाख ४</p>
+
+<div class="img-container">
+<img src="mom.jpeg">
+<img src="mitmummy.jpeg">
+</div>
+
+<div class="message" id="typing"></div>
+
+<div class="ending" id="endingText"></div>
+
+<p id="extra"></p>
+
+<div class="flower-border bottom-border">
+<span>🌼</span><span>🌸</span><span>🌹</span>
+</div>
+
+<div id="spot" class="spotlight" style="display:none;"></div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+<source src="Mumma Dasvidaniya The Best Goodbye Ever 128 Kbps.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HEARTBEAT -->
+<audio id="beat">
+<source src="dragon-studio-heartbeat-sound-372448.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* Start Music */
+document.body.addEventListener('click', () => {
+document.getElementById("music").play();
+});
+
+/* Typing */
+const text = `❤️ मेरी प्रिय Mitmummy र Mummy ❤️
+
+तपाईंहरू मेरो जीवनको सबैभन्दा ठूलो उपहार हुनुहुन्छ...
+
+तपाईं बिना मेरो जीवन अधुरो छ...
+
+यदि फेरि जन्म पाउँछु भने...
+म फेरि तपाईंहरूकै सन्तान बन्न चाहन्छु...`;
+
+let i=0;
+function typing(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,45);
+}else{
+triggerEmotion();
+}
+}
+typing();
+
+/* Emotion Trigger */
+function triggerEmotion(){
+document.body.classList.add("shake");
+
+/* Heartbeat */
+let beat=document.getElementById("beat");
+beat.play();
+
+setTimeout(()=>{
+document.body.classList.remove("shake");
+startCinematic();
+},1000);
+}
+
+/* Cinematic */
+function startCinematic(){
+document.body.classList.add("dim");
+document.getElementById("spot").style.display="block";
+setTimeout(showEnding,1500);
+}
+
+/* Names */
+function showEnding(){
+let e=document.getElementById("endingText");
+e.innerHTML="💖 सधैं तपाईंहरूको सन्तान 💖";
+
+setTimeout(()=>{ e.innerHTML+=`<span class="name">हिमांशु ❤️</span>`; },1000);
+setTimeout(()=>{ e.innerHTML+=`<span class="name">प्रतिभा ❤️</span>`; },2500);
+setTimeout(()=>{ e.innerHTML+=`<span class="name">प्रकृति ❤️</span>`; },4000);
+}
+
+/* Hearts */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(Math.random()*3+3)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},300);
+
+/* Flowers */
+setInterval(()=>{
+let f=document.createElement("div");
+f.className="flower";
+f.innerHTML="🌸";
+f.style.left=Math.random()*100+"vw";
+f.style.animationDuration=(Math.random()*4+3)+"s";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),6000);
+},500);
+
+/* Fireworks */
+document.addEventListener("click",(e)=>{
+for(let i=0;i<20;i++){
+let f=document.createElement("div");
+f.className="firework";
+f.style.left=e.clientX+"px";
+f.style.top=e.clientY+"px";
+let angle=Math.random()*2*Math.PI;
+let dist=Math.random()*100;
+f.style.setProperty("--x",Math.cos(angle)*dist+"px");
+f.style.setProperty("--y",Math.sin(angle)*dist+"px");
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1000);
+}
+});
+
+</script>
+
+</body>
+</html>
